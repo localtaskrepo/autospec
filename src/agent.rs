@@ -310,8 +310,16 @@ fn prepare_builtin_command(
                 "exec".to_owned(),
                 "-s".to_owned(),
                 "workspace-write".to_owned(),
+                // Since 0.180, requests to leave the sandbox go to an automatic reviewer.
+                "-c".to_owned(),
+                "approval_policy=\"never\"".to_owned(),
             ]);
             push_model(&mut args, "-m", request);
+            if !request.effort.is_empty() {
+                // `--effort` is new in 0.180; the config key also works before it.
+                args.push("-c".to_owned());
+                args.push(format!("model_reasoning_effort=\"{}\"", request.effort));
+            }
             args.extend([
                 "-C".to_owned(),
                 request.cwd.to_string_lossy().into_owned(),
@@ -529,11 +537,11 @@ mod tests {
 
     #[test]
     fn codex_runs_in_the_workspace_write_sandbox() {
-        let request = AgentRunRequest {
+        let mut request = AgentRunRequest {
             prompt: "refine the doc".to_owned(),
             log_path: PathBuf::from("/repo/.autospec/logs/agent.log"),
             model: "gpt-5".to_owned(),
-            effort: String::new(),
+            effort: "high".to_owned(),
             timeout: None,
             cwd: PathBuf::from("/repo"),
             dry_run: false,
@@ -548,8 +556,12 @@ mod tests {
                 "exec",
                 "-s",
                 "workspace-write",
+                "-c",
+                "approval_policy=\"never\"",
                 "-m",
                 "gpt-5",
+                "-c",
+                "model_reasoning_effort=\"high\"",
                 "-C",
                 "/repo",
                 "-o",
@@ -558,6 +570,16 @@ mod tests {
             ]
         );
         assert_eq!(command.stdin.as_deref(), Some("refine the doc"));
+
+        request.effort = String::new();
+        let command =
+            prepare_builtin_command(BuiltInAgent::Codex, PathBuf::from("codex"), &request).unwrap();
+        assert!(
+            !command
+                .args
+                .iter()
+                .any(|arg| arg.contains("model_reasoning_effort"))
+        );
     }
 
     #[test]

@@ -154,7 +154,7 @@ If you are building from source instead of using a release binary, you also need
 Tested agent CLIs:
 
 - GitHub Copilot CLI
-- OpenAI Codex CLI
+- OpenAI Codex CLI, 0.45.0 or newer; it runs in the `workspace-write` sandbox, and requests to leave it are refused
 - Claude Code CLI
 - Gemini CLI
 - arbitrary custom commands via `--agent-cmd`
@@ -273,6 +273,7 @@ autospec --scope sweep --agent-timeout 0 docs/ui
 - `--threshold N`
 - `--stable-iters N`
 - `--agent copilot|codex|claude|gemini|custom`
+- `--effort LEVEL` for Copilot, Claude, and Codex
 - `--agent-timeout N` with `0` meaning disabled
 - `--no-commit`
 - `--no-branch`
