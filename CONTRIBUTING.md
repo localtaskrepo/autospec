@@ -61,7 +61,14 @@ GitHub Actions then:
 - verifies the tag matches `Cargo.toml`
 - builds signed release artifacts
 - publishes the GitHub release
-- updates the shared Homebrew and Scoop package repositories
+
+The Homebrew tap (`localtaskrepo/homebrew-lotar`) and the Scoop bucket (`localtaskrepo/scoop-lotar`) look for a new
+stable release every 6 hours and update themselves. To skip the wait, start their workflow by hand:
+
+```bash
+gh workflow run autospec.yml --repo localtaskrepo/homebrew-lotar
+gh workflow run autospec.yml --repo localtaskrepo/scoop-lotar
+```
 
 ## Submitting changes
 

@@ -193,11 +193,8 @@ cargo build --release
 ./target/release/autospec --version
 ```
 
-Tagged releases publish:
-
-- GitHub release archives
-- a Homebrew formula in `localtaskrepo/homebrew-lotar`
-- a Scoop manifest in `localtaskrepo/scoop-lotar`
+Tagged releases publish GitHub release archives. `localtaskrepo/homebrew-lotar` (Homebrew) and
+`localtaskrepo/scoop-lotar` (Scoop) pick up a new stable release within about 6 hours.
 
 See `CONTRIBUTING.md` if you want to work on autospec itself or maintain a fork.
 
